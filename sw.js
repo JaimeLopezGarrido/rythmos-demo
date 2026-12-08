@@ -1,5 +1,5 @@
 // Service worker mínimo: permite instalar la demo y abrirla sin conexión.
-const CACHE = 'rythmos-demo-v1';
+const CACHE = 'rythmos-demo-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', (e) => {

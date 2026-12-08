@@ -32,7 +32,7 @@ input,textarea,select{font-family:inherit}
 /* ---------- Escritorio (panel admin) ---------- */
 .rx-desk{display:flex;flex-wrap:wrap;min-height:100vh;background:var(--ink);font-size:14.5px;line-height:1.45}
 .rx-side{flex:0 1 232px;min-width:200px;max-width:232px;padding:24px 16px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.rx-side-head{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;margin-bottom:16px}
+.rx-side-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 12px;margin-bottom:16px}
 .rx-admin-chip{font-size:10px;font-weight:700;letter-spacing:.2em;font-stretch:125%;color:var(--ink);background:var(--accent);border-radius:999px;padding:2px 8px}
 .rx-side-nav{display:flex;flex-direction:column;gap:4px}
 .rx-side-nav a{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;color:var(--muted)}
@@ -42,7 +42,7 @@ input,textarea,select{font-family:inherit}
 .rx-main{flex:999 1 560px;min-width:0;padding:28px 36px}
 @media (max-width:760px){
   .rx-side{flex:1 1 100%;max-width:none;min-width:0;padding:12px 12px 8px;padding-top:calc(12px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line);gap:8px}
-  .rx-side-head{margin-bottom:0;padding:0 4px}
+  .rx-side-head{flex-direction:row;align-items:center;gap:10px;margin-bottom:0;padding:0 4px}
   .rx-side-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px}
   .rx-side-nav::-webkit-scrollbar{display:none}
   .rx-side-nav a{flex:none;height:36px;padding:0 12px;font-size:13.5px;border:1px solid var(--line);border-radius:999px}
