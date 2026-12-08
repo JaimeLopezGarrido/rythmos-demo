@@ -1,0 +1,15 @@
+{
+  "name": "Rythmos",
+  "short_name": "Rythmos",
+  "start_url": "./#/intro",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04132A",
+  "theme_color": "#04132A",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
