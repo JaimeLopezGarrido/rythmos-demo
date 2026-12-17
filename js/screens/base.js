@@ -44,25 +44,29 @@
   RX.screen('demo', {
     layout: 'phone',
     bare: true,
+    actions: { reiniciar() { RXDB.reset(); RX.toast('Demo reiniciada'); } },
     render: () => `
-<div style="min-height:100dvh;height:100%;display:flex;flex-direction:column;padding:28px 20px 32px;gap:26px;position:relative;overflow:hidden">
+<div style="min-height:100dvh;height:100%;display:flex;flex-direction:column;padding:28px 20px 32px;gap:24px;position:relative;overflow:hidden">
   <img src="${IMG.faunoTerra}" alt="" aria-hidden="true" style="position:absolute;right:-60px;top:70px;height:330px;width:auto;opacity:.12;pointer-events:none">
   <div style="display:flex;justify-content:space-between;align-items:center">${logo(13)}<span style="font-size:11px;font-weight:700;letter-spacing:.2em;font-stretch:125%;border:1px solid rgba(217,119,78,.6);color:#D9774E;border-radius:999px;padding:3px 9px">DEMO</span></div>
-  <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px;position:relative">
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;position:relative">
     <span style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-stretch:125%;color:#E8D3BC;font-weight:600">Para Mati y Marki</span>
-    <h1 style="margin:0;font-size:34px;line-height:1.04;font-weight:800;font-stretch:125%;letter-spacing:-.01em">Así se vería la app de Rythmos</h1>
-    <p style="margin:0;color:#C9D8F2;max-width:34ch">Es una demo: todo se puede tocar, pero los datos son de ejemplo y nada se guarda. Probala como socio y como admin.</p>
+    <h1 style="margin:0;font-size:34px;line-height:1.04;font-weight:800;font-stretch:125%;letter-spacing:-.01em">Reservas, clases, asistencias y pagos</h1>
+    <p style="margin:0;color:#C9D8F2;max-width:34ch">Es una demo: todo se puede tocar y los datos son de ejemplo. Lo que hagas como socio aparece en el panel de admin.</p>
   </div>
   <div style="display:flex;flex-direction:column;gap:12px;position:relative">
-    ${card('#/inicio', 'Soy socio', 'Agenda, anotarse, cuota, Rythmos Play', true)}
-    ${card('#/admin/movil', 'Soy admin · en el celu', 'Lo de todos los días: asistencia, cobros, avisos')}
-    ${card('#/admin/dashboard', 'Soy admin · en la compu', 'El panel completo para gestionar el club')}
+    ${card('#/clases', 'Soy socio', 'Reservar clases y pagar la cuota', true)}
+    ${card('#/admin', 'Soy Mati o Marki', 'Panel de admin: reservas, asistencia y pagos')}
   </div>
-  <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;position:relative">
-    <span style="font-size:13px;color:#C9D8F2;font-weight:600">Para probar</span>
-    <span style="font-size:13px;color:#93A6C6;line-height:1.5">1. Anotate al entrenamiento de hoy (te toca una trivia) · 2. Mirá tu cuota · 3. Entrá a Rythmos Play · 4. Como admin, registrá un pago · 5. Tomá asistencia con el QR</span>
-    <a href="#/prueba" style="font-size:13px;color:#D9774E;margin-top:6px">Ver la página para pedir clase de prueba</a>
-    <a href="#/login" style="font-size:13px;color:#D9774E">Ver cómo se entra por primera vez</a>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;position:relative">
+    <span style="font-size:13px;color:#C9D8F2;font-weight:600">Probalo así</span>
+    <ol style="margin:0;padding-left:18px;font-size:13.5px;color:#93A6C6;line-height:1.55;display:flex;flex-direction:column;gap:2px">
+      <li>Como socio, reservá la clase de hoy.</li>
+      <li>En Pagos, pagá y subí el comprobante.</li>
+      <li>Pasá a admin: vas a ver tu reserva, tomá asistencia y aprobá tu comprobante.</li>
+      <li>Volvé a socio: tu cuota aparece al día.</li>
+    </ol>
+    <button data-act="reiniciar" style="align-self:flex-start;background:none;border:0;padding:6px 0;color:#D9774E;font-size:13px;text-decoration:underline;text-underline-offset:3px">Reiniciar la demo</button>
   </div>
 </div>`
   });
