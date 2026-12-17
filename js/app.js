@@ -50,7 +50,12 @@ window.RX = (function () {
     wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"></path>',
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>',
     file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>',
-    swap: '<path d="M7 7h13l-4-4M17 17H4l4 4"></path>'
+    swap: '<path d="M7 7h13l-4-4M17 17H4l4 4"></path>',
+    userplus: '<circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M19 8v6M16 11h6"></path>',
+    share: '<circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path>',
+    mountain: '<path d="m3 20 6-11 4 6 3-4 5 9z"></path>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"></path>'
   };
   const icon = (name, size, sw) => svg(ICON[name] || '', size, sw);
 
@@ -71,11 +76,12 @@ window.RX = (function () {
     ['resumen', '#/admin', 'grid', 'Resumen'],
     ['clases', '#/admin/clases', 'calendar', 'Clases'],
     ['asistencias', '#/admin/asistencias', 'check', 'Asistencias'],
-    ['pagos', '#/admin/pagos', 'card', 'Pagos']
+    ['pagos', '#/admin/pagos', 'card', 'Pagos'],
+    ['pruebas', '#/admin/pruebas', 'userplus', 'Clases de prueba', 'Pruebas']
   ];
 
-  const tabBar = (items, active, label, badges) => `<nav class="rx-tabs" aria-label="${label}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${each(items, ([id, href, ic, txt]) =>
-    `<a href="${href}" ${id === active ? 'aria-current="page" class="on"' : ''}><span style="position:relative">${icon(ic)}${badges && badges[id] ? `<span class="rx-dot">${badges[id]}</span>` : ''}</span>${txt}</a>`)}</nav>`;
+  const tabBar = (items, active, label, badges) => `<nav class="rx-tabs" aria-label="${label}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${each(items, ([id, href, ic, txt, short]) =>
+    `<a href="${href}" ${id === active ? 'aria-current="page" class="on"' : ''}><span style="position:relative">${icon(ic)}${badges && badges[id] ? `<span class="rx-dot">${badges[id]}</span>` : ''}</span>${short || txt}</a>`)}</nav>`;
 
   const sidebar = (active, badges) => `<aside class="rx-side" aria-label="Menú del panel">
     <div class="rx-side-head">${logo(12)}<span class="rx-admin-chip">ADMIN</span></div>
@@ -91,7 +97,7 @@ window.RX = (function () {
   const isWide = () => window.innerWidth >= 760;
 
   function currentId() {
-    const h = location.hash.replace(/^#\/?/, '');
+    const h = location.hash.replace(/^#\/?/, '').split('?')[0];
     return h || 'intro';
   }
 
@@ -172,6 +178,8 @@ window.RX = (function () {
     reset: (id) => { delete state[id]; },
     resetAll: () => { Object.keys(state).forEach((k) => delete state[k]); },
     toast,
+    param: (k) => new URLSearchParams((location.hash.split('?')[1]) || '').get(k),
+    base: () => location.origin + location.pathname,
     IMG, MAPS, C, icon, esc, each, logo
   };
 })();

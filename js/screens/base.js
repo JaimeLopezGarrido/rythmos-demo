@@ -56,7 +56,8 @@
   </div>
   <div style="display:flex;flex-direction:column;gap:12px;position:relative">
     ${card('#/clases', 'Soy socio', 'Reservar clases y pagar la cuota', true)}
-    ${card('#/admin', 'Soy Mati o Marki', 'Panel de admin: reservas, asistencia y pagos')}
+    ${card('#/admin', 'Soy Mati o Marki', 'Panel: clases, asistencia, pagos y clases de prueba')}
+    ${card('#/prueba', 'Quiero probar una clase', 'El formulario que completa alguien nuevo')}
   </div>
   <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;position:relative">
     <span style="font-size:13px;color:#C9D8F2;font-weight:600">Probalo así</span>
@@ -65,6 +66,7 @@
       <li>En Pagos, pagá y subí el comprobante.</li>
       <li>Pasá a admin: vas a ver tu reserva, tomá asistencia y aprobá tu comprobante.</li>
       <li>Volvé a socio: tu cuota aparece al día.</li>
+      <li>Completá el formulario de clase de prueba y miralo en el panel.</li>
     </ol>
     <button data-act="reiniciar" style="align-self:flex-start;background:none;border:0;padding:6px 0;color:#D9774E;font-size:13px;text-decoration:underline;text-underline-offset:3px">Reiniciar la demo</button>
   </div>

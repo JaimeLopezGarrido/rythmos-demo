@@ -4,7 +4,7 @@
   const D = window.RXDB;
 
   const top = () => `<div class="rx-top">${logo(13)}<a href="#/admin" class="rx-chip mute" style="min-height:34px;padding:0 12px">${icon('swap', 14)}Ver como admin</a></div>`;
-  const lugar = (c) => `<a href="${MAPS[c.lugar]}" target="_blank" rel="noopener">${MAPS[c.lugar + 'Nombre']}</a>`;
+  const lugar = (c) => `<a href="${c.lugarLink}" target="_blank" rel="noopener">${esc(c.lugarNombre)}</a>`;
   const stack = (list, n) => `<span class="rx-stack">${each(list.slice(0, n || 4), (id) => `<span class="rx-av2">${D.socio(id).ini}</span>`)}</span>`;
 
   // Tarjeta de clase con estado claro: reservada / disponible / llena
@@ -12,7 +12,8 @@
     const mia = c.anotados.includes(D.YO);
     const libres = D.libres(c);
     const llena = !mia && libres === 0;
-    const hoy = c.cuando === 'hoy';
+    const hoy = D.cuando(c.f) === 'hoy';
+    const fondo = c.tipo === 'fondo';
     const head = mia
       ? `<div class="rx-row"><span class="rx-mine-tag"><i>${icon('tick', 15, 3)}</i>Reservaste tu lugar</span>${hoy ? '<span class="rx-chip terra">HOY</span>' : ''}</div>`
       : `<div class="rx-row"><span style="display:flex;gap:8px;align-items:center">${hoy ? '<span class="rx-chip terra">HOY</span>' : ''}${llena ? '<span class="rx-chip bad">Clase llena</span>' : `<span class="rx-chip ${libres <= 3 ? 'warn' : 'mute'}">${libres === 1 ? 'Queda 1 lugar' : `Quedan ${libres} lugares`}</span>`}</span></div>`;
@@ -24,8 +25,10 @@
     return `<article class="rx-card ${mia ? 'mine' : ''} ${llena ? 'full' : ''}">
       ${head}
       <div style="display:flex;flex-direction:column;gap:6px">
-        <span class="rx-title">${esc(c.tipo)}</span>
-        <div class="rx-meta"><span>${icon('clock', 15)}${c.dia} · ${c.hora}</span><span>${icon('pin', 15)}${lugar(c)}</span></div>
+        <span class="rx-title">${fondo ? '<span class="rx-chip terra" style="vertical-align:3px;margin-right:6px">FONDO</span>' : ''}${esc(c.nombre)}</span>
+        <div class="rx-meta"><span>${icon('clock', 15)}${D.corto(c.f)} · ${c.hora}</span><span>${icon('pin', 15)}${lugar(c)}</span></div>
+        ${fondo ? `<div class="rx-meta" style="color:#E8D3BC"><span>${icon('mountain', 15)}${c.km} km · +${c.desnivel} m</span><span>${icon('clock', 15)}${esc(c.tiempo)} aprox.</span></div>
+        <span style="font-size:13px;color:#93A6C6"><b style="color:#C9D8F2">Llevá:</b> ${esc(c.llevar)}</span>` : ''}
       </div>
       <div class="rx-row">
         <span style="display:flex;align-items:center;gap:8px">${stack(c.anotados, 3)}<span style="font-size:13px;color:#C9D8F2;white-space:nowrap">${c.anotados.length} de ${c.cupo}</span></span>
@@ -36,8 +39,8 @@
 
   // Hojas inferiores compartidas (reservar / cancelar)
   const detalle = (c) => `<div class="rx-list">
-      <div class="rx-li">${icon('calendar', 20)}<div class="who"><b>${c.fecha}</b><small>${c.hora} h · duración ${c.dur}</small></div></div>
-      <div class="rx-li">${icon('pin', 20)}<div class="who"><b>${MAPS[c.lugar + 'Nombre']}</b><small><a href="${MAPS[c.lugar]}" target="_blank" rel="noopener" style="text-decoration:underline">Ver en Google Maps</a></small></div></div>
+      <div class="rx-li">${icon('calendar', 20)}<div class="who"><b>${D.largo(c.f)}</b><small>${c.hora} h · ${c.tipo === 'fondo' ? `${c.km} km · +${c.desnivel} m · ${esc(c.tiempo)}` : `duración ${c.dur}`}</small></div></div>
+      <div class="rx-li">${icon('pin', 20)}<div class="who"><b>${esc(c.lugarNombre)}</b><small><a href="${c.lugarLink}" target="_blank" rel="noopener" style="text-decoration:underline">Ver en Google Maps</a></small></div></div>
     </div>`;
 
   function sheet(s) {
@@ -45,21 +48,21 @@
     const c = D.clase(s.cid);
     if (s.sheet === 'reservar') return `<div class="rx-sheet" role="dialog" aria-label="Confirmar reserva"><span class="rx-grab"></span>
       <span class="rx-kicker">Confirmá tu reserva</span>
-      <span class="rx-title" style="font-size:24px">${esc(c.tipo)}</span>
+      <span class="rx-title" style="font-size:24px">${esc(c.nombre)}</span>
       ${detalle(c)}
       <button class="rx-btn block" data-act="confirmarReserva">Confirmar reserva</button>
       <button class="rx-link" data-act="cerrar" style="align-self:center">Volver</button></div>`;
     if (s.sheet === 'listo') return `<div class="rx-sheet" role="dialog" aria-label="Reserva confirmada" style="text-align:center;align-items:center"><span class="rx-grab"></span>
       <span style="width:72px;height:72px;border-radius:50%;background:#5FD49A;color:#04132A;display:flex;align-items:center;justify-content:center;margin-top:6px">${icon('tick', 40, 3)}</span>
       <span class="rx-title" style="font-size:26px">¡Listo, tenés tu lugar!</span>
-      <span style="color:#C9D8F2">${esc(c.tipo)} · ${c.dia} · ${c.hora} h</span>
+      <span style="color:#C9D8F2">${esc(c.nombre)} · ${D.corto(c.f)} · ${c.hora} h</span>
       <span style="font-size:13.5px;color:#93A6C6;max-width:32ch">Si al final no podés ir, cancelá desde <b style="color:#EEF3FB">Mis reservas</b> así otro aprovecha el lugar.</span>
       <a href="#/reservas" class="rx-btn block">Ver mis reservas</a>
       <button class="rx-link" data-act="cerrar">Seguir viendo clases</button></div>`;
     if (s.sheet === 'cancelar') return `<div class="rx-sheet" role="dialog" aria-label="Cancelar reserva"><span class="rx-grab"></span>
       <span class="rx-kicker">Cancelar reserva</span>
-      <span class="rx-title" style="font-size:24px">¿Liberás tu lugar en ${esc(c.tipo)}?</span>
-      <span style="color:#C9D8F2;font-size:14px">${c.fecha} · ${c.hora} h. Tu lugar queda libre para otro socio.</span>
+      <span class="rx-title" style="font-size:24px">¿Liberás tu lugar en ${esc(c.nombre)}?</span>
+      <span style="color:#C9D8F2;font-size:14px">${D.largo(c.f)} · ${c.hora} h. Tu lugar queda libre para otro socio.</span>
       <button class="rx-btn danger block" data-act="confirmarCancelar">Sí, cancelar mi reserva</button>
       <button class="rx-btn block" data-act="cerrar">No, mantener mi lugar</button></div>`;
     return '';
@@ -77,11 +80,12 @@
   RX.screen('clases', {
     layout: 'phone',
     tab: 'clases',
-    init: () => ({}),
+    init: () => ({ mas: false }),
     overlay: sheet,
-    actions: claseActions,
-    render: () => {
-      const prox = D.proximas();
+    actions: Object.assign({ mas(s) { s.mas = !s.mas; } }, claseActions),
+    render: (s) => {
+      const todas = D.proximas();
+      const prox = s.mas ? todas : todas.filter((c) => c.f <= '2026-12-23');
       const mias = prox.filter((c) => c.anotados.includes(D.YO));
       return `<div class="rx-pad">
         ${top()}
@@ -96,7 +100,7 @@
             : 'Todavía no reservaste ninguna clase esta semana.'}</span>
         </div>
         ${each(prox, (c) => claseCard(c))}
-        <p class="rx-sub" style="text-align:center;font-size:12.5px">Las clases se publican con una semana de anticipación.</p>
+        <button class="rx-btn ghost block" data-act="mas">${s.mas ? 'Ver solo esta semana' : 'Ver las próximas semanas'}</button>
       </div>`;
     }
   });
@@ -110,7 +114,7 @@
     actions: Object.assign({ ver(s, el) { s.ver = el.dataset.v; } }, claseActions),
     render: (s) => {
       const mias = D.proximas().filter((c) => c.anotados.includes(D.YO));
-      const pasadas = D.db.clases.filter((c) => (c.cuando === 'pasada' || c.cerrada) && c.anotados.includes(D.YO)).reverse();
+      const pasadas = D.tomadas().filter((c) => c.anotados.includes(D.YO)).reverse();
       const fui = pasadas.filter((c) => c.presentes.includes(D.YO)).length;
       const body = s.ver === 'proximas'
         ? (mias.length ? each(mias, claseCard) : `<div class="rx-card" style="align-items:center;text-align:center;padding:28px 18px">
@@ -124,7 +128,7 @@
           </div>
           <div class="rx-list">${each(pasadas, (c) => {
             const fue = c.presentes.includes(D.YO);
-            return `<div class="rx-li"><div class="who"><b>${esc(c.tipo)}</b><small>${c.dia} · ${c.hora} h · ${MAPS[c.lugar + 'Nombre']}</small></div>${fue ? `<span class="rx-chip ok">${icon('tick', 13, 3)}Fuiste</span>` : '<span class="rx-chip bad">Faltaste</span>'}</div>`;
+            return `<div class="rx-li"><div class="who"><b>${esc(c.nombre)}</b><small>${D.corto(c.f)} · ${c.hora} h · ${esc(c.lugarNombre)}</small></div>${fue ? `<span class="rx-chip ok">${icon('tick', 13, 3)}Fuiste</span>` : '<span class="rx-chip bad">Faltaste</span>'}</div>`;
           })}</div>
           <p class="rx-sub" style="font-size:12.5px">La asistencia la marcan Mati o Marki al empezar cada clase.</p>`;
       return `<div class="rx-pad">
